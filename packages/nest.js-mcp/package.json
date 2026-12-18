@@ -30,7 +30,7 @@
     "build": "tsc6 --noEmit -p tsconfig.json && node --loader ts-node/esm scripts/assemble.mts",
     "watch": "node --loader ts-node/esm scripts/watch.mts",
     "assemble": "node --loader ts-node/esm scripts/assemble.mts",
-    "test:unit": "node --loader ts-node/esm --test src/lib/bundle.test.ts && node --test scripts/dist-smoke.test.mjs"
+    "test:unit": "node --experimental-strip-types --test scripts/bundle.test.mjs && node --test scripts/dist-smoke.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

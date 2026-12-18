@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import {
+  filesFromTopics,
+  thinTopicRuleBody,
+} from '../src/lib/bundle.ts';
 
-import { filesFromTopics, thinTopicRuleBody, TopicSpec } from './bundle.js';
-
-const topic: TopicSpec = {
+const topic = {
   id: 'controllers',
   title: 'Controllers',
   description: 'Users.controller; методы read/create, один вызов provider.',
