@@ -1,0 +1,11 @@
+/node_modules/
+/packages/*/node_modules/
+/packages/*/dist/
+/docs/node_modules/
+/docs/.next/
+/docs/out/
+
+.DS_Store
+
+docs/.env.development
+docs/.env.production

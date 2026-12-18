@@ -1,0 +1,15 @@
+---
+description: Релиз пакетов 1.0.0, npm publish из dist, деплой patterns
+globs: ".github/**,packages/*/package.json,docs/ecosystem.config.cjs"
+alwaysApply: false
+---
+
+# release
+
+Перед релизом: Read `skills/release/SKILL.md`.
+
+Инварианты:
+
+- Версия пакетов строго `1.0.0` для первого релиза
+- Publish cwd = `packages/*/dist`
+- SSH-ключ и секреты не коммитить

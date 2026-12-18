@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "next-js": {
+      "url": "https://patterns.mosuk.ru/mcp/next.js"
+    },
+    "nest-js": {
+      "url": "https://patterns.mosuk.ru/mcp/nest.js"
+    }
+  }
+}

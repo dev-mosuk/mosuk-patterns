@@ -1,0 +1,17 @@
+---
+description: Маршрут агента monorepo mosuk-mcp (packages + docs)
+alwaysApply: true
+---
+
+## Маршрут
+
+1. Следуй `.cursor/agents.md`.
+2. Read skill по зоне — glob-rule не заменяет skill.
+3. Правила только в корневом `.cursor/` — `.claude` не используем.
+
+| Задача | Read |
+| --- | --- |
+| Docs-сайт (`docs/**`) | `skills/docs/SKILL.md` |
+| Next MCP пакет | `skills/next-overview/SKILL.md` |
+| Nest MCP пакет | `skills/nest-overview/SKILL.md` |
+| Релиз / тег / npm / деплой | `skills/release/SKILL.md` |

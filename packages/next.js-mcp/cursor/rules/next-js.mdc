@@ -1,0 +1,10 @@
+---
+description: Next.js App Router по контракту @mosuk/next.js-mcp
+alwaysApply: true
+---
+
+# next-js
+
+- Перед правками слоя: Read `.cursor/skills/next-js/SKILL.md`, затем MCP `get_topic` по пути файла.
+- Расширять соседний код в `shared/api/{domain}` и том же `app/` маршруте; не плодить второй api-client и barrels.
+- mosuk-ui импорты/props — отдельный kit MCP, не этот skill.

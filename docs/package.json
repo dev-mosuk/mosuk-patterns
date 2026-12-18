@@ -1,0 +1,46 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "dotenv -e .env.development -e .env.production -- sh -c 'next dev --turbopack --hostname 0.0.0.0 --port $SERVICE_PORT'",
+    "build": "next build",
+    "start": "dotenv -e .env.production -- sh -c 'next start --hostname 0.0.0.0 --port $SERVICE_PORT'",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@mosuk/nest.js-mcp": "file:../packages/nest.js-mcp/dist",
+    "@mosuk/next.js-mcp": "file:../packages/next.js-mcp/dist",
+    "@mosuk/ui": "^1.0.36",
+    "classnames": "^2.5.1",
+    "dotenv": "^16.5.0",
+    "lucide-react": "latest",
+    "next": "^16.2.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^16.1.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "prettier": "^3.8.0",
+    "prettier-plugin-organize-imports": "^4.1.0",
+    "tailwindcss": "^4",
+    "typescript": "5.9.3"
+  }
+}

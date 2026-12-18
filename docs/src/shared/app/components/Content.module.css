@@ -1,0 +1,19 @@
+@layer components {
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--spacing, 0.25rem) * 16);
+
+        width: 100%;
+        max-width: var(--container-4xl, 56rem);
+
+        padding: calc(var(--spacing) * 2);
+        margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+        .content {
+            padding: calc(var(--spacing) * 4);
+        }
+    }
+}

@@ -1,0 +1,15 @@
+---
+description: Docs-сайт patterns.mosuk.ru (Next.js в docs/)
+globs: "docs/**"
+alwaysApply: false
+---
+
+# docs
+
+Перед правками: Read `skills/docs/SKILL.md`. Glob-rule не заменяет skill.
+
+Инварианты:
+
+- Имя workspace: `web` (`docs/package.json`)
+- MCP HTTP: `/mcp/next.js`, `/mcp/nest.js` через `docs/src/shared/mcp/handle.ts`
+- Chrome/kit — mosuk-ui; не плодить второй layout-стек

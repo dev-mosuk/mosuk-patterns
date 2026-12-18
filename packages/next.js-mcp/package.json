@@ -1,0 +1,46 @@
+{
+  "name": "@mosuk/next.js-mcp",
+  "version": "1.0.0",
+  "author": "mosuk",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-mosuk/mosuk-mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "mosuk-next-js-mcp": "./dist/mosuk-next-js-mcp.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc6 -p tsconfig.build.json && node --loader ts-node/esm scripts/assemble.mts",
+    "watch": "node --loader ts-node/esm scripts/watch.mts",
+    "assemble": "node --loader ts-node/esm scripts/assemble.mts",
+    "test:unit": "node --loader ts-node/esm --test src/lib/bundle.test.ts && node --test scripts/dist-smoke.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "esbuild": "^0.25.0",
+    "ts-node": "^10",
+    "tsc-alias": "^1.8.17",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}

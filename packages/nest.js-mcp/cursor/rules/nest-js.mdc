@@ -1,0 +1,10 @@
+---
+description: NestJS flat API по контракту @mosuk/nest.js-mcp
+alwaysApply: true
+---
+
+# nest-js
+
+- Перед правками слоя: Read `.cursor/skills/nest-js/SKILL.md`, затем MCP `get_topic` для слоя.
+- Методы HTTP: `read` / `create` / `update` / `delete` / `createBatch` — не `index` на controller/provider.
+- Сначала сосед в `app/{domain}/`; legacy patterns не тащить без миграции.

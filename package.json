@@ -1,0 +1,19 @@
+{
+  "name": "mosuk-mcp-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "docs"
+  ],
+  "scripts": {
+    "build": "npm run build -w @mosuk/next.js-mcp && npm run build -w @mosuk/nest.js-mcp",
+    "dev": "npm run build && concurrently -k -n next-mcp,nest-mcp,docs -c cyan,yellow,magenta \"npm run watch -w @mosuk/next.js-mcp\" \"npm run watch -w @mosuk/nest.js-mcp\" \"npm run dev -w web\"",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm exec -w @mosuk/next.js-mcp -- tsc6 --noEmit -p tsconfig.json && npm exec -w @mosuk/nest.js-mcp -- tsc6 --noEmit -p tsconfig.json && npm exec -w web -- tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/smoke-publish.mjs",
+    "test:unit": "npm run test:unit -w @mosuk/next.js-mcp && npm run test:unit -w @mosuk/nest.js-mcp"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
