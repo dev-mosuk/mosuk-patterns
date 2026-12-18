@@ -5,6 +5,7 @@ alwaysApply: true
 
 # nest-js
 
-- Перед правками слоя: Read `.cursor/skills/nest-js/SKILL.md`, затем MCP `get_topic` для слоя.
+- Перед правками слоя: Read `.cursor/skills/nest-js/SKILL.md`, затем MCP `get_topic`.
 - Методы HTTP: `read` / `create` / `update` / `delete` / `createBatch` — не `index` на controller/provider.
-- Сначала сосед в `app/{domain}/`; legacy patterns не тащить без миграции.
+- Много доменов → сосед в `app/{domain}/`; один сервис → `App.module`, не дерево users.
+- Legacy patterns не тащить без миграции.

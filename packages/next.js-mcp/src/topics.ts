@@ -6,8 +6,7 @@ export const nextJsTopics: TopicSpec[] = [
   {
     id: 'overview',
     title: 'Обзор и установка .cursor',
-    description:
-      'MCP next-js, sync_cursor, штамп mcp-formed-at.',
+    description: 'MCP next-js, sync_cursor, штамп mcp-formed-at.',
     skillPath: 'skills/next-overview/SKILL.md',
     rulePath: 'rules/next-overview/rule.mdc',
     ruleInvariants: [
@@ -25,6 +24,7 @@ export const nextJsTopics: TopicSpec[] = [
     ruleInvariants: [
       'Нетривиальная задача или новый файл → get_topic(workflow)',
       'Расширять shared/api/{domain}/ и тот же app route до новых деревьев',
+      'Эталоны users/news/contacts/my/(content); не мигрировать маршрут без запроса',
     ],
   },
   {
@@ -38,76 +38,76 @@ export const nextJsTopics: TopicSpec[] = [
     ruleInvariants: [
       'Импорты только @/; без barrel index.ts на API-домен',
       'Слои: app/ экраны, common/ утилиты, shared/api|app|storage',
-      'Props: on*, is*, camelCase; порядок: id → данные → is* → relations → pagination → on*',
-      'key в списках — индекс массива',
-      'Тесты — по соседу; нет suite «на всякий случай»',
+      'Страница ≠ domain design ≠ shared/app design',
+      'Props: on*, is*, camelCase; key в списках — индекс',
     ],
   },
   {
     id: 'common',
     title: 'Common',
     description:
-      'Глобальный слой src/common: SWR cache, searchParams, toUpdatePayload, apiFieldErrors — без UI домена.',
+      'Глобальный слой src/common: SWR cache, searchParams, toUpdatePayload — без UI домена.',
     skillPath: 'skills/next-common/SKILL.md',
     rulePath: 'rules/common.mdc',
     globs: 'src/common/**/*.{ts,tsx}',
     ruleInvariants: [
       'src/common — без UI домена',
-      'SWR cache, searchParams, toUpdatePayload, apiFieldErrors',
+      'SWR cache, searchParams, toUpdatePayload',
     ],
   },
   {
     id: 'pages',
     title: 'Страницы',
     description:
-      'page.tsx, page.client; UI плоско или (content); mobile/desktop опционально.',
+      'page.tsx, page.client; конечный маршрут плоско; промежуточный — экран в (content)/.',
     skillPath: 'skills/pages/SKILL.md',
     rulePath: 'rules/pages.mdc',
     globs: 'src/app/**/*.{ts,tsx}',
     ruleInvariants: [
       'page.tsx / page.client.tsx — default export',
-      'UI маршрута плоско у page или в (content)/',
-      'contexts/ и providers/ — соседние иерархии у маршрута',
+      'Конечный: design/content/providers рядом с page.tsx',
+      'Есть дети URL → экран родителя в (content)/',
+      'contexts/ и providers/ — соседние иерархии; без .partials в новом коде',
     ],
   },
   {
     id: 'shared',
     title: 'Shared',
     description:
-      'shared/api, app, storage, интеграции; дерево домена; эталоны orders и banners; legacy matrix.',
+      'shared/api, app, storage; дерево домена; эталоны users и news; legacy matrix.',
     skillPath: 'skills/next-shared/SKILL.md',
     rulePath: 'rules/shared.mdc',
     globs: 'src/shared/**/*.{ts,tsx}',
     ruleInvariants: [
       'Домен: shared/api/{domain}/; app UI домена — design/; кросс-домен — shared/app/',
-      'Эталоны orders/banners для новой схемы; старое — по соседу',
-      'Route-only UI не класть в shared/',
+      'Эталоны users/news; route-only UI не в shared/',
     ],
   },
   {
     id: 'design',
     title: 'Design API-домена',
     description:
-      'UI в shared/api/{domain}/design: PascalCase, row/cells, toolbar content/mobile|desktop. Эталон orders + banners.',
+      'UI в shared/api/{domain}/design: PascalCase, toolbar content/mobile|desktop. Эталон users + news.',
     skillPath: 'skills/design/SKILL.md',
     rulePath: 'rules/design.mdc',
     globs: 'src/shared/api/**/design/**/*.{ts,tsx}',
     ruleInvariants: [
-      'PascalCase папки фич; default export корня фичи',
-      'Не копировать shared/app component.tsx leaf-паттерн',
-      'Эталон orders + banners',
+      'PascalCase папки фич; без .partials внутри design',
+      'Адаптив toolbar — @container content/mobile|desktop, не page content/mobile',
+      'Эталон users + news',
     ],
   },
   {
     id: 'components',
     title: 'Компоненты приложения',
     description:
-      'shared/app/design PascalCase, shared/app/hooks и providers; не kit. Props on*, is*, camelCase.',
+      'shared/app/design PascalCase, именованные components/{Name}.tsx; не kit.',
     skillPath: 'skills/components/SKILL.md',
     rulePath: 'rules/components.mdc',
     globs: 'src/shared/app/**/*.{ts,tsx}',
     ruleInvariants: [
       'shared/app/design — не kit (mosuk-ui)',
+      'components/{Name}.tsx, не component.tsx как норма',
       'Props on*, is*, camelCase',
     ],
   },
@@ -115,20 +115,20 @@ export const nextJsTopics: TopicSpec[] = [
     id: 'providers',
     title: 'Providers',
     description:
-      'Contexts и providers — соседние иерархии. Root, страница и component-local, граница с kit.',
+      'Contexts и providers — соседние иерархии. Root, страница и feature-local.',
     skillPath: 'skills/providers/SKILL.md',
     rulePath: 'rules/providers.mdc',
     globs: 'src/**/{contexts,providers}/**/*.{ts,tsx}',
     ruleInvariants: [
       'contexts/ рядом с providers/, не providers/context/',
-      'Kit state — mosuk-ui/providers, не копировать contexts kit',
+      'Типы в *.context.ts; без *.interface.ts на page',
     ],
   },
   {
     id: 'hooks',
     title: 'Hooks',
     description:
-      'common, api/hooks, domain hooks, design hooks, page .partials, shared/app/hooks.',
+      'common, api/hooks, domain hooks, design hooks, page hooks, shared/app/hooks.',
     skillPath: 'skills/hooks/SKILL.md',
     rulePath: 'rules/hooks.mdc',
     globs: 'src/**/hooks/**/*.{ts,tsx}',
@@ -141,7 +141,7 @@ export const nextJsTopics: TopicSpec[] = [
     id: 'api-client',
     title: 'Клиент API',
     description:
-      'Слой api/: split-хуки SWR/axios/WebSocket, filters, live publish; вариант api.id против authentication.',
+      'Слой api/: split-хуки SWR/axios; Live по соседу; authentication vs api.id.',
     skillPath: 'skills/api/SKILL.md',
     rulePath: 'rules/api.mdc',
     globs: 'src/shared/api/**/*.{ts,tsx}',
@@ -153,26 +153,28 @@ export const nextJsTopics: TopicSpec[] = [
   {
     id: 'styling',
     title: 'Стили экрана',
-    description: 'Порядок classNames и вариант CSS modules.',
+    description:
+      'Порядок classNames; слот kit через className; шкала Tailwind раньше h-[10rem].',
     skillPath: 'skills/styles/SKILL.md',
     rulePath: 'rules/styles.mdc',
     globs: 'src/**/*.{tsx,css}',
     ruleInvariants: [
       'classNames (не cn/cva); design classes по умолчанию',
-      'CSS modules — только если сосед так делает',
+      'Слот kit — его className, не [&_.mosuk-…] на родителе',
+      'Шкала Tailwind (h-40) раньше произвольного h-[10rem]',
     ],
   },
   {
     id: 'ui',
     title: 'Сборка экрана',
     description:
-      'Эталон соседнего экрана, без выдуманных палитр и карточек. Вложенный JSX с отступом на каждый уровень.',
+      'Эталон соседнего экрана; пустая строка между JSX-соседями одного уровня.',
     skillPath: 'skills/ui/SKILL.md',
     rulePath: 'rules/ui.mdc',
     globs: 'src/**/*.tsx',
     ruleInvariants: [
       'Соседний экран проекта главнее общего совета',
-      'Не выдумывать палитры, шрифты и новые карточки',
+      'Пустая строка между JSX-соседями одного уровня',
       'JSX: дети не на колонке родителя и не в одной строке с длинным открывающим тегом',
     ],
   },

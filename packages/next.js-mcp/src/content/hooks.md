@@ -4,69 +4,52 @@
 
 | Зона | Путь | Примеры |
 | --- | --- | --- |
-| Глобальный cache / URL | `common/hooks/*.hook.ts`, `common/utilities/*.utility.ts` | `useSWRCache` |
-| Транспорт API | `shared/api/{domain}/api/hooks/*.hook.ts` | `useOrdersApi`, `useBannerIdApi`, `useBannersMutationsApi` |
-| Домен UI / context | `shared/api/{domain}/hooks/*.hook.ts` | `useOrders`, `useBanners`, `useOrdersPicker` |
-| UI фичи | `shared/api/{domain}/design/{Feature}/hooks/*.hook.ts` | `useOrderTable`, `useBannerGrid` |
-| Экран | `app/.../.partials/hooks/` | `usePageBanners` |
-| Приложение | `shared/app/hooks/` | `useToasts`, `useTableLoadMore`, `useLayoutActions` (WindowsLayout) |
+| Глобальный cache / URL | `common/hooks/`, `common/utilities/` | `useSWRCache` |
+| Транспорт API | `shared/api/{domain}/api/hooks/` | `useUsersApi`, `useNewsIdApi` |
+| Домен UI / context | `shared/api/{domain}/hooks/` | `useUsers`, picker |
+| UI фичи | `shared/api/{domain}/design/{Feature}/hooks/` | `useUserTable` |
+| Экран | рядом с `page.tsx` или в `(content)/hooks/` | `usePageContacts` |
+| Приложение | `shared/app/hooks/` | `useToasts`, `useHtmlScrollPages` |
 
-Имя файла: `use{Name}.hook.ts`. Named export `export function use{Name}`. Типы props — в том же файле.
-
-## common
-
-`useSWRCache` — только mutations и patch кэша SWR (тема common). Не оборачивать в доменный хук без необходимости.
+Имя: `use{Name}.hook.ts`, named export. Типы props — в том же файле.
 
 ## api/hooks
 
-Детали SWR, filters, live — тема api-client. Все api-хуки с `'use client'`.
-
-Legacy: `hooks/api/hook.ts` — пока домен не мигрирован.
-
-Именование Id-хука — как у соседа (`useBannerIdApi` vs `useOrdersIdApi`).
+Детали SWR — тема api-client. Все с `'use client'`. Legacy `hooks/api/hook.ts` — только немигрированный домен. Id-хук — имя как у соседа.
 
 ## hooks/ (корень домена)
 
 ```tsx
-export function useBanners() {
-  const context = useContext(BannersContext);
+export function useUsers() {
+  const context = useContext(UsersContext);
 
   if (!context) {
-    throw new Error('useBanners must be used within BannersProvider');
+    throw new Error('useUsers must be used within UsersProvider');
   }
 
   return context;
 }
 ```
-
-## design/.../hooks
-
-Читают context из `design/{Feature}/contexts/{Feature}.context.ts`.
 
 ## Страница
 
 ```tsx
-import { PageBannersContext } from '@/app/banners/.partials/contexts/PageBanners.context';
+import { PageContactsContext } from '@/app/contacts/contexts/PageContacts.context';
 
-export function usePageBanners() {
-  const context = useContext(PageBannersContext);
+export function usePageContacts() {
+  const context = useContext(PageContactsContext);
 
   if (!context) {
-    throw new Error('usePageBanners must be used within PageBannersProvider');
+    throw new Error('usePageContacts must be used within PageContactsProvider');
   }
 
   return context;
 }
 ```
 
-Имя `usePage{Entity}` или как у соседа маршрута.
-
-## shared/app/hooks
-
-UI приложения без домена API: toasts, theme, table pagination, layout actions.
+Промежуточный маршрут: импорт из `@/app/my/(content)/contexts/...`.
 
 ## Общие правила
 
 - Хук kit не оборачивать без добавленной логики.
 - Не создавать хук ради одного `useState` в компоненте.
-- Порядок `params` list API — тема api-client.

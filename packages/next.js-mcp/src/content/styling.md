@@ -1,58 +1,41 @@
 # Стили экрана
 
-По умолчанию экран стилизуется дизайн-классами Tailwind. Модульный CSS не заводить из-за того, что он уже есть у соседа.
+По умолчанию — дизайн-классы Tailwind. Модульный CSS не заводить из-за того, что он уже есть у соседа.
 
-Порядок классов, когда их много:
+## Kit: слот, не селектор
+
+Если у слота kit есть `className` (`Table.Content`, `Table.Body`, …) — стилизовать его. Не пробивать внутренний host селектором `[&_.mosuk-…]` на родителе.
+
+```tsx
+<Table.Content className={classNames('w-full', 'table-fixed')} />
+```
+
+Не так: `className="[&_.mosuk-table-content]:w-full"` на `<Table>`, когда слот принимает `className`. То же для любого `*.mosuk-*` внутри kit. Стили самого пакета — MCP mosuk-ui, не копировать `@layer mosuk-ui` в приложение.
+
+## Шкала Tailwind раньше произвольного значения
+
+Сначала класс шкалы (`h-40`, `w-48`, `gap-4`). Произвольные `h-[10rem]`, `w-[13px]`, `gap-[…]` — только когда в шкале нет такого шага (10rem = `h-40`).
+
+## Порядок classNames
 
 `@container` / `group` → overflow → position → display → size → background → text → spacing → border → shadow → cursor → состояние → hover → входной `className` последним.
 
-Display-кластер писать одним аргументом: `flex`, `flex-1` и `basis-0` не разносить по разным строкам.
-
-Условие писать объектом `{ 'class': flag }`. Выражение `flag && 'class'` не использовать. Несколько условий — один объект.
+Display-кластер одним аргументом: `flex flex-1 basis-0` не разносить по строкам. Условие — объект `{ 'class': flag }`, не `flag && 'class'`.
 
 ```tsx
 classNames(
   '@container/product group/product',
   'flex flex-1 basis-0 items-center',
   'w-full min-w-0',
-  'bg-white',
-  'text-sm',
   'gap-2 px-3',
   {
     'opacity-50': isDisabled,
-    'opacity-100': !isDisabled,
   },
   'hover:bg-black/5',
   rest?.className,
 )
 ```
 
-`shrink-0` не ставить по умолчанию. Он нужен, когда сосед во flex сжимает элемент (`min-w-0`, `truncate`).
+`shrink-0` только когда сосед во flex сжимает элемент (`min-w-0`, `truncate`).
 
-`style.module.css` писать только когда пользователь явно просит модульный CSS. В TSX остаются те же дизайн-классы. Модуль — одно дерево: один host, состояния вложены (`&[data-*]`, `&:hover`), дети вложены. Плоские классы `*With*` и `*Expanded` не заводить. `@layer mosuk-ui` и классы `mosuk-*` в приложение не копировать.
-
-```css
-.productRow {
-  display: flex;
-
-  &[data-disabled='true'] {
-    opacity: 0.5;
-  }
-
-  .title {
-    min-width: 0;
-  }
-}
-```
-
-```tsx
-classNames(
-  'flex flex-1 basis-0',
-  styles.productRow,
-  rest?.className,
-)
-```
-
-Не задавать палитру и шрифт в компоненте. Цвет и типографика берутся из уже подключённой темы и классов соседа.
-
-Стили самого пакета mosuk-ui (host-класс, CSS module фичи, токены) читать через MCP mosuk-ui, не копировать их в приложение.
+`style.module.css` — только по явному запросу. Одно дерево: один host, состояния и дети вложены. Плоские `*With*` / `*Expanded` не заводить. Палитру и шрифт в компоненте не задавать — тема и сосед.

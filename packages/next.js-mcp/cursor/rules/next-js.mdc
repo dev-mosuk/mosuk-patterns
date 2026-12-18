@@ -6,5 +6,6 @@ alwaysApply: true
 # next-js
 
 - Перед правками слоя: Read `.cursor/skills/next-js/SKILL.md`, затем MCP `get_topic` по пути файла.
-- Расширять соседний код в `shared/api/{domain}` и том же `app/` маршруте; не плодить второй api-client и barrels.
-- mosuk-ui импорты/props — отдельный kit MCP, не этот skill.
+- Конечный маршрут — `design`/`content`/`providers` рядом с `page.tsx`; промежуточный — экран в `(content)/`.
+- Слот kit через его `className`; шкала Tailwind раньше произвольных `h-[…]`.
+- mosuk-ui импорты/props — отдельный kit MCP.

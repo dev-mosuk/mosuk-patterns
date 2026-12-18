@@ -4,7 +4,7 @@
 
 Эталон users: **`utilities/resolveUserIsOnline.utility.ts`** — function export.
 
-## Контракт (voploti)
+## Контракт
 
 - Файл `utilities/{name}.utility.ts`.
 - Экспорт **функции** или named function: `export function resolveUserIsOnline(...)`.

@@ -6,15 +6,18 @@
 
 ## Эталон
 
-Новый код и рефакторинг домена — только по образцу **`app/users/`** + **`common/Common.module.ts`** + **`shared/Shared.module.ts`** (api.voploti). Не смешивать со старыми деревьями из других MCP-тем. Appendix Legacy — в конце файла.
+Две формы репозитория — не смешивать в одном абзаце:
+
+1. **Много доменов** (основной API): `src/app/{domain}/` + `{Domains}.module.ts`. Эталон **`app/users/`** + **`common/Common.module.ts`** + **`shared/Shared.module.ts`**.
+2. **Один сервис** (например storage): `src/app/App.module.ts` и плоские `providers/`, `services/`, `utilities/` прямо в `src/app/`. Вызов чужого API — `src/shared/api/`, не дерево `app/users/`.
+
+Новый код и рефакторинг домена в форме 1 — только по образцу `app/users/`. Не смешивать со старыми деревьями. Appendix Legacy — в конце файла.
 
 ## План
 
-В plan mode не останавливайся на списке слоёв. Для каждого ключевого куска приведи короткий пример: `UsersController.read`, `UsersProvider.read`, `User.service.create`, `UsersReadDto`.
+В plan mode для каждого ключевого куска — короткий пример: `UsersController.read`, `UsersProvider.read`, `UserService.create`, `UsersReadDto`. Точечные правки — вручную. Sed / find-replace по дереву не писать.
 
-Точечные правки — вручную, файл за файлом. Скрипт sed / find-replace по дереву не писать.
-
-API, DTO и колонки БД: camelCase (`productId`), boolean — `is*` (`isParent`). Таблицы — snake_case (`users`). `@Column({ name })` только если колонка намеренно отличается от свойства.
+API, DTO и колонки БД: camelCase (`productId`), boolean — `is*`. Таблицы — snake_case (`users`). `@Column({ name })` только если колонка намеренно отличается от свойства.
 
 ## Порядок полей
 
@@ -25,13 +28,13 @@ API, DTO и колонки БД: camelCase (`productId`), boolean — `is*` (`is
 5. Связи (`relations`)
 6. Поиск / сортировка / пагинация (`search`, `sort`, `order`, `page`, `items`)
 
-## Слои
+## Слои (много доменов)
 
 ```
 src/
 ├── app/{domain}/       Users.module.ts, controllers, providers, …
 ├── common/             Common.module @Global()
-├── shared/             Shared.module @Global()
+├── shared/             Shared.module @Global(); shared/{name}/, shared/api/
 └── config/             bootstrap, guards, interceptors
 ```
 

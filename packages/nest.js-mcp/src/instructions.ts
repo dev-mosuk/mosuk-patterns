@@ -1,7 +1,7 @@
 export const nestJsInstructions = `
-You are working with a NestJS API architecture (flat layout, api.voploti-shaped).
+You are working with a NestJS API architecture (flat layout).
 
-Reference domain: app/users/ — controllers, providers, services, models, dtos. Global common/Common.module and shared/Shared.module.
+Multi-domain APIs: reference app/users/ — controllers, providers, services, models, dtos. Global common/Common.module and shared/Shared.module. Single-service apps (e.g. storage): src/app/App.module.ts with flat providers/services — not app/users/. Vendor integrations: shared/{name}/; clients to another API: shared/api/.
 
 Do not mix legacy patterns (controllers/read.ts, entities/entity.ts, BulkCreateProvider, HTTP index(), shared/microservices). See architecture topic appendix Legacy only when migrating old files.
 

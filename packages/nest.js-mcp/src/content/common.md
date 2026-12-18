@@ -24,7 +24,7 @@ common/
 └── tests/decorators/Pagination.decorator.spec.ts
 ```
 
-В этом репо **нет** обязательных поддеревьев `pagination/`, `search/`, `bulk/`, `calculations/`, `mail/` — не описывать их как стандарт voploti.
+В этом репо **нет** обязательных поддеревьев `pagination/`, `search/`, `bulk/`, `calculations/`, `mail/` — не описывать их как обязательный стандарт.
 
 ## SearchService
 

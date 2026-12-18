@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO_URL_FRAGMENT = 'github.com/dev-mosuk/mosuk-mcp';
+const REPO_URL_FRAGMENT = 'github.com/dev-mosuk/mosuk-patterns';
 
 function assertDistPackage(distRelative, binFile, readerName) {
   const distRoot = join(repoRoot, distRelative);

@@ -1,6 +1,6 @@
 # Обзор MCP nest-js
 
-Сервер описывает flat Nest API (эталон `app/users/`). Не смешивать legacy `controllers/read.ts` без явной миграции.
+Сервер описывает flat Nest API. Много доменов — эталон `app/users/`. Один сервис (storage) — `src/app/App.module.ts`, не дерево users. Не смешивать legacy `controllers/read.ts` без явной миграции.
 
 MCP HTTP: `https://patterns.mosuk.ru/mcp/nest.js`  
 stdio: `npx -y @mosuk/nest.js-mcp@latest`  

@@ -11,7 +11,7 @@ export const nestJsTopics: TopicSpec[] = [
     skillPath: 'skills/nest/overview/SKILL.md',
     rulePath: 'rules/nest/overview.rule.mdc',
     ruleInvariants: [
-      'Flat API: эталон app/users/, без legacy controllers/read.ts',
+      'Много доменов: эталон app/users/; один сервис: App.module, не дерево users',
       'Установка: sync_cursor; штамп mcp-formed-at в agents.md',
     ],
   },
@@ -24,22 +24,22 @@ export const nestJsTopics: TopicSpec[] = [
     rulePath: 'rules/nest/workflow.rule.mdc',
     ruleInvariants: [
       'Нетривиальная задача или новый файл → get_topic(workflow)',
-      'Расширять код в том же app/{domain}/, не параллельное дерево',
+      'Расширять код в том же app/{domain}/ (или плоском src/app/), не параллельное дерево',
     ],
   },
   {
     id: 'architecture',
     title: 'Архитектура',
-    description: 'Flat-only: app/users, Common.module, Shared.module; appendix Legacy.',
+    description:
+      'Flat: app/users или App.module; Common.module, Shared.module; appendix Legacy.',
     skillPath: 'skills/nest/architecture/SKILL.md',
     rulePath: 'rules/nest/architecture.rule.mdc',
     globs: 'src/**',
     ruleInvariants: [
-      'Эталон app/users/ + common/Common.module + shared/Shared.module',
+      'Много доменов: app/users/ + Common.module + Shared.module',
+      'Один сервис: src/app/App.module + плоские providers/services',
       'Импорты только @/; HTTP методы read/create/update/delete, не index',
-      'camelCase API/DTO, boolean is*, таблицы snake_case',
-      'Порядок полей: id/status → данные → is* → ranges → relations → pagination',
-      'Не размножать legacy (controllers/read.ts, entities/entity.ts)',
+      'camelCase API/DTO, boolean is*; не размножать legacy',
     ],
   },
   {
@@ -163,12 +163,12 @@ export const nestJsTopics: TopicSpec[] = [
   {
     id: 'shared',
     title: 'Shared',
-    description: 'Shared.module, shared/{vendor}/ интеграции.',
+    description: 'Shared.module; shared/{name}/; shared/api/ для чужого API.',
     skillPath: 'skills/nest/shared/SKILL.md',
     rulePath: 'rules/nest/shared.rule.mdc',
     globs: 'src/shared/**/*.ts',
     ruleInvariants: [
-      'Shared.module @Global(); shared/{vendor}/',
+      'Shared.module @Global(); vendor shared/{name}/; клиент shared/api/',
       'Не импортировать app/{domain}/models из shared',
     ],
   },
