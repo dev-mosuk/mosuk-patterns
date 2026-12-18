@@ -57,7 +57,7 @@ jobs:
           test "$NEXT_VERSION" = "$TAG"
           test "$NEST_VERSION" = "$TAG"
 
-      # Secrets / OIDC: configure NPM trusted publisher + secrets.NPM_TOKEN later.
+      # OIDC trusted publisher validates on these publishes (repo + publish.yml).
       - name: Publish @mosuk/next.js-mcp
         working-directory: packages/next.js-mcp/dist
         run: npm publish --access public --provenance --tag next
@@ -66,6 +66,23 @@ jobs:
         working-directory: packages/nest.js-mcp/dist
         run: npm publish --access public --provenance --tag next
 
+      - name: Wait until versions are visible on npm
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME#v}"
+          deadline=$((SECONDS + 600))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if npm view "@mosuk/next.js-mcp@${TAG}" version >/dev/null 2>&1 \
+              && npm view "@mosuk/nest.js-mcp@${TAG}" version >/dev/null 2>&1; then
+              echo "visible: @mosuk/next.js-mcp@${TAG} @mosuk/nest.js-mcp@${TAG}"
+              exit 0
+            fi
+            echo "waiting for malware scan / packument…"
+            sleep 15
+          done
+          echo "Timed out waiting for packages on npm"
+          exit 1
+
       - name: Promote next to latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -73,32 +90,23 @@ jobs:
           set -euo pipefail
           TAG="${GITHUB_REF_NAME#v}"
 
-          PREV_NEXT="$(npm view @mosuk/next.js-mcp version)"
-          PREV_NEST="$(npm view @mosuk/nest.js-mcp version)"
-          echo "Previous latest: @mosuk/next.js-mcp@$PREV_NEXT @mosuk/nest.js-mcp@$PREV_NEST"
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NPM_TOKEN missing — packages published on dist-tag next; add secret to promote to latest"
+            exit 0
+          fi
 
-          verified=false
-          deadline=$((SECONDS + 180))
-          while [ "$SECONDS" -lt "$deadline" ]; do
-            if npm view "@mosuk/next.js-mcp@${TAG}" version >/dev/null 2>&1 \
-              && npm view "@mosuk/nest.js-mcp@${TAG}" version >/dev/null 2>&1; then
-              verified=true
-              break
-            fi
-            sleep 5
-          done
+          PREV_NEXT="$(npm view @mosuk/next.js-mcp version 2>/dev/null || true)"
+          PREV_NEST="$(npm view @mosuk/nest.js-mcp version 2>/dev/null || true)"
+          echo "Previous latest: @mosuk/next.js-mcp@${PREV_NEXT:-none} @mosuk/nest.js-mcp@${PREV_NEST:-none}"
 
           restore_latest() {
-            echo "Restoring latest dist-tags to previous versions"
-            npm dist-tag add "@mosuk/next.js-mcp@${PREV_NEXT}" latest
-            npm dist-tag add "@mosuk/nest.js-mcp@${PREV_NEST}" latest
+            if [ -n "${PREV_NEXT:-}" ]; then
+              npm dist-tag add "@mosuk/next.js-mcp@${PREV_NEXT}" latest || true
+            fi
+            if [ -n "${PREV_NEST:-}" ]; then
+              npm dist-tag add "@mosuk/nest.js-mcp@${PREV_NEST}" latest || true
+            fi
           }
-
-          if [ "$verified" = false ]; then
-            echo "Timed out waiting for packages on npm"
-            restore_latest
-            exit 1
-          fi
 
           if ! npm dist-tag add "@mosuk/next.js-mcp@${TAG}" latest; then
             restore_latest

@@ -1,5 +1,5 @@
 ---
-description: Релиз пакетов 1.0.0, npm publish из dist, деплой patterns
+description: Релиз пакетов, npm publish из dist, деплой patterns
 globs: ".github/**,packages/*/package.json,docs/ecosystem.config.cjs"
 alwaysApply: false
 ---
@@ -10,6 +10,6 @@ alwaysApply: false
 
 Инварианты:
 
-- Версия пакетов строго `1.0.0` для первого релиза
-- Publish cwd = `packages/*/dist`
+- Версия пакетов = тег без `v` (`1.0.1` ↔ `v1.0.1`)
+- Publish cwd = `packages/*/dist` через CI `publish.yml` + Trusted Publisher
 - SSH-ключ и секреты не коммитить

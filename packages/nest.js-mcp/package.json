@@ -1,12 +1,12 @@
 {
   "name": "@mosuk/nest.js-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "mosuk",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dev-mosuk/mosuk-mcp"
+    "url": "https://github.com/dev-mosuk/mosuk-patterns"
   },
   "publishConfig": {
     "access": "public"

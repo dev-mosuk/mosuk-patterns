@@ -9,17 +9,19 @@ description: >-
 
 ## Версия
 
-Строго **`1.0.0`** в `packages/next.js-mcp/package.json` и `packages/nest.js-mcp/package.json`. Тег git: `v1.0.0`.
+Версия в обоих `packages/*/package.json` должна совпадать с тегом (`v1.0.1` → `1.0.1`).
 
-## Publish (локально)
+## Publish
+
+Trusted Publisher: GitHub `dev-mosuk/mosuk-patterns` + workflow `publish.yml`.
 
 ```bash
-npm run build
-cd packages/next.js-mcp/dist && npm publish --access public
-cd packages/nest.js-mcp/dist && npm publish --access public
+# bump version in both packages, commit, then:
+git tag v1.0.1
+git push origin main --tags
 ```
 
-CI `publish.yml` на тегах `v*` — для следующих релизов (trusted publisher / `NPM_TOKEN`).
+CI публикует с `--provenance --tag next`, ждёт packument, промоутит `latest` при наличии `NPM_TOKEN`.
 
 ## Деплой
 
