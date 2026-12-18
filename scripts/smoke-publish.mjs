@@ -64,12 +64,12 @@ function assertDistPackage(distRelative, binFile, readerName) {
 const packages = [
   assertDistPackage(
     'packages/next.js-mcp/dist',
-    'mosuk-next-js-mcp.js',
+    'cli.js',
     'readNextJsTopic',
   ),
   assertDistPackage(
     'packages/nest.js-mcp/dist',
-    'mosuk-nest-js-mcp.js',
+    'cli.js',
     'readNestJsTopic',
   ),
 ];

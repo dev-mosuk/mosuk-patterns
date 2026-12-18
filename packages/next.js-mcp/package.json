@@ -12,7 +12,7 @@
     "access": "public"
   },
   "bin": {
-    "mosuk-next-js-mcp": "./dist/mosuk-next-js-mcp.js"
+    "mosuk-next-js-mcp": "./dist/cli.js"
   },
   "exports": {
     ".": {
@@ -27,7 +27,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc6 -p tsconfig.build.json && node --loader ts-node/esm scripts/assemble.mts",
+    "build": "tsc6 --noEmit -p tsconfig.json && node --loader ts-node/esm scripts/assemble.mts",
     "watch": "node --loader ts-node/esm scripts/watch.mts",
     "assemble": "node --loader ts-node/esm scripts/assemble.mts",
     "test:unit": "node --loader ts-node/esm --test src/lib/bundle.test.ts && node --test scripts/dist-smoke.test.mjs"

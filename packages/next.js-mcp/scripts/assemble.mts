@@ -3,7 +3,6 @@ import {
   chmodSync,
   cpSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -29,7 +28,7 @@ export function esbuildOptions(): BuildOptions {
   return {
     entryPoints: {
       index: join(root, 'src/index.ts'),
-      'mosuk-next-js-mcp': join(root, 'src/mosuk-next-js-mcp.ts'),
+      cli: join(root, 'src/mosuk-next-js-mcp.ts'),
     },
     outdir: dist,
     bundle: true,
@@ -40,14 +39,9 @@ export function esbuildOptions(): BuildOptions {
   };
 }
 
-function cleanDistJs(): void {
+function cleanDist(): void {
+  rmSync(dist, { recursive: true, force: true });
   mkdirSync(dist, { recursive: true });
-
-  for (const name of readdirSync(dist)) {
-    if (name.endsWith('.js') || name.endsWith('.js.map')) {
-      rmSync(join(dist, name), { force: true });
-    }
-  }
 }
 
 function writePackageFiles(): void {
@@ -63,7 +57,7 @@ function writePackageFiles(): void {
         repository: sourcePkg.repository,
         publishConfig: sourcePkg.publishConfig,
         bin: {
-          'mosuk-next-js-mcp': './mosuk-next-js-mcp.js',
+          'mosuk-next-js-mcp': 'cli.js',
         },
         exports: {
           '.': {
@@ -138,10 +132,10 @@ export function copyCursor(): void {
 }
 
 export async function assemble(): Promise<void> {
-  cleanDistJs();
+  cleanDist();
   await build(esbuildOptions());
 
-  const binPath = join(dist, 'mosuk-next-js-mcp.js');
+  const binPath = join(dist, 'cli.js');
   const bin = readFileSync(binPath, 'utf8');
   if (!bin.startsWith('#!')) {
     writeFileSync(binPath, `#!/usr/bin/env node\n${bin}`);
