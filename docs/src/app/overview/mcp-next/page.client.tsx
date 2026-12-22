@@ -11,8 +11,8 @@ export default function PageMcpNextClient() {
       <PageArticle title='MCP Next.js'>
         <Typography type='p2'>
           Сервер `@mosuk/next.js-mcp` отдаёт топики App Router: pages, shared,
-          api-client, design, styling, accessibility, SEO и остальные.
-          Установка `.cursor` — инструмент `sync_cursor`.
+          api-client, design, styling, accessibility, SEO и остальные. Установка
+          `.cursor` — инструмент `sync_cursor`.
         </Typography>
 
         <Typography type='h4'>HTTP</Typography>

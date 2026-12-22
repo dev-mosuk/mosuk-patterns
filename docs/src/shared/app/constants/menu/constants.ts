@@ -49,7 +49,11 @@ export const MenuConstants: MenuConstantSection[] = [
       { label: 'Hooks', href: '/next.js/hooks', icon: Workflow },
       { label: 'Common', href: '/next.js/common', icon: Layers },
       { label: 'Styling', href: '/next.js/styling', icon: FileCode2 },
-      { label: 'Accessibility', href: '/next.js/accessibility', icon: Accessibility },
+      {
+        label: 'Accessibility',
+        href: '/next.js/accessibility',
+        icon: Accessibility,
+      },
       { label: 'SEO', href: '/next.js/seo', icon: Search },
       { label: 'UI', href: '/next.js/ui', icon: LayoutTemplate },
     ],
