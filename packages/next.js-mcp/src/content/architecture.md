@@ -60,6 +60,8 @@ src/
 | `shared/api/{domain}/hooks/**` | hooks + shared |
 | `shared/app/**` | components |
 | `src/app/**` | pages |
+| `src/**/*.tsx` | styling + accessibility (дополнительно к слою) |
+| `src/app/**/page.tsx` | pages + seo |
 
 Scaffold домена: shared + api-client + design + hooks + common.
 

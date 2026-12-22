@@ -46,3 +46,7 @@ Context/provider у фичи: `design/{Feature}/contexts/` и `providers/`. App-
 ## Стили
 
 Дизайн-классы темы. `style.module.css` — только по явному запросу. Kit — MCP mosuk-ui.
+
+## Имена и картинки
+
+Смысловая картинка — `alt`. Icon-only кнопка или ссылка оболочки — видимый текст или `aria-label`. Тема accessibility.

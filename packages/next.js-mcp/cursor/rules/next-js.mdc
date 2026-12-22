@@ -7,5 +7,9 @@ alwaysApply: true
 
 - Перед правками слоя: Read `.cursor/skills/next-js/SKILL.md`, затем MCP `get_topic` по пути файла.
 - Конечный маршрут — `design`/`content`/`providers` рядом с `page.tsx`; промежуточный — экран в `(content)/`.
-- Слот kit через его `className`; шкала Tailwind раньше произвольных `h-[…]`.
+- Экран: дизайн-классы Tailwind + `classNames`. CSS module только по явному запросу. Слот kit через его `className`. Шкала Tailwind раньше произвольных `h-[…]`.
+- Картинка: осмысленный `alt`; пустой `alt` только у декоративной. Icon-only кнопка или ссылка: видимый текст или `aria-label`.
+- `page.tsx`: `title` и `description`. Полный состав metadata — `get_topic(seo)`.
+- LCP-картинка первого экрана: `width`/`height` или `sizes`, без `lazy`. Ниже сгиба — `lazy`. Место под медиа не схлопывать (CLS).
+- JSX: `get_topic(styling)` и `get_topic(accessibility)`. `page.tsx`, metadata, JSON-LD: `get_topic(seo)`.
 - mosuk-ui импорты/props — отдельный kit MCP.

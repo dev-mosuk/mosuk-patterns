@@ -26,7 +26,21 @@ describe('@mosuk/next.js-mcp dist', () => {
     assert.equal(typeof mod.readNextJsTopic, 'function');
     assert.ok(mod.readNextJsTopic('overview'));
     assert.ok(mod.readNextJsTopic('workflow')?.includes('Karpathy'));
+    assert.ok(mod.readNextJsTopic('styling')?.includes('дизайн-классы Tailwind'));
+    assert.ok(mod.readNextJsTopic('accessibility')?.includes('aria-label'));
+    assert.ok(mod.readNextJsTopic('seo')?.includes('llms.txt'));
     assert.ok(Array.isArray(mod.nextJsTopics));
-    assert.ok(mod.nextJsTopics.length >= 10);
+    assert.ok(mod.nextJsTopics.length >= 12);
+    assert.ok(
+      mod.nextJsTopics.some(
+        (topic) => topic.id === 'styling' && topic.alwaysApply === true,
+      ),
+    );
+    assert.ok(
+      mod.nextJsTopics.some(
+        (topic) => topic.id === 'accessibility' && topic.alwaysApply === true,
+      ),
+    );
+    assert.ok(mod.nextJsTopics.some((topic) => topic.id === 'seo'));
   });
 });

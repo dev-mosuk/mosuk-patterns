@@ -1,6 +1,6 @@
 # Обзор MCP next-js
 
-Сервер описывает структуру Next.js (App Router): `app/` (плоско или `(content)/`), `shared/api/`, design, hooks, api-client. Импорты и props **mosuk-ui** — отдельный MCP kit.
+Сервер описывает структуру Next.js (App Router): `app/` (плоско или `(content)/`), `shared/api/`, design, hooks, api-client, стили экрана, accessibility и SEO. Импорты и props **mosuk-ui** — отдельный MCP kit.
 
 MCP HTTP: `https://patterns.mosuk.ru/mcp/next.js`  
 stdio: `npx -y @mosuk/next.js-mcp@latest`  
@@ -10,7 +10,8 @@ stdio: `npx -y @mosuk/next.js-mcp@latest`
 
 1. Нетривиальная задача или новый файл → `get_topic(workflow)`.
 2. `list_topics` → `get_topic` по пути файла.
-3. Расширять соседний код в том же домене и маршруте; эталоны `users` / `news` / `contacts` / `my/(content)`.
+3. JSX → `get_topic(styling)` и `get_topic(accessibility)`. `page.tsx` / metadata → `get_topic(seo)`.
+4. Расширять соседний код в том же домене и маршруте; эталоны `users` / `news` / `contacts` / `my/(content)`.
 
 ## Установка `.cursor`
 

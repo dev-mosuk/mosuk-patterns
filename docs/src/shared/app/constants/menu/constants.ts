@@ -1,5 +1,6 @@
 import type { MenuConstantSection } from '@/shared/app/constants/menu/constants.interface';
 import {
+  Accessibility,
   Boxes,
   FileCode2,
   Layers,
@@ -7,6 +8,7 @@ import {
   Network,
   Plug,
   Rocket,
+  Search,
   Server,
   Workflow,
 } from 'lucide-react';
@@ -47,6 +49,8 @@ export const MenuConstants: MenuConstantSection[] = [
       { label: 'Hooks', href: '/next.js/hooks', icon: Workflow },
       { label: 'Common', href: '/next.js/common', icon: Layers },
       { label: 'Styling', href: '/next.js/styling', icon: FileCode2 },
+      { label: 'Accessibility', href: '/next.js/accessibility', icon: Accessibility },
+      { label: 'SEO', href: '/next.js/seo', icon: Search },
       { label: 'UI', href: '/next.js/ui', icon: LayoutTemplate },
     ],
   },

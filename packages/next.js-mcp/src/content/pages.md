@@ -11,6 +11,7 @@
 ## Файлы маршрута
 
 - `page.tsx` — server: metadata, default export `Page{Entity}`.
+- Metadata страницы: `title` и `description`; `alternates.canonical` и Open Graph — как у соседнего маршрута того же типа (тема seo). Layout с одними `icons` не заменяет metadata страницы.
 - `page.client.tsx` — client: `Page{Entity}Client`.
 - Props страницы — в том же файле. Отдельный `page.client.interface.ts` не заводить.
 - `searchParams` на server — `toSearchParamsRecord` из `@/common/utilities/searchParams.utility` (тема common).

@@ -28,6 +28,8 @@ Companion to the Karpathy guidelines above. **Recommended** when non-trivial or 
 - Invent Playwright / browser MCP.
 - New palette, fonts, or cards not on a neighbor screen.
 - `[&_.mosuk-…]` when the kit slot has `className`.
+- Skip `alt`, icon-only `aria-label`, or page `title`/`description` to match a neighbor gap.
+- `llms.txt` or extra "AI markup" unless the user asked.
 
 ## Violation → principle
 
@@ -48,4 +50,6 @@ Companion to the Karpathy guidelines above. **Recommended** when non-trivial or 
 
 ## Then read layer topics
 
-`architecture`, `shared`, `api-client`, `design`, `pages`, `hooks`, `providers`, `components`, `common`, `styling`, `ui`. Kit — mosuk-ui MCP.
+`architecture`, `shared`, `api-client`, `design`, `pages`, `hooks`, `providers`, `components`, `common`, `styling`, `accessibility`, `seo`, `ui`. Kit — mosuk-ui MCP.
+
+JSX → `styling` + `accessibility`. `page.tsx` / metadata / JSON-LD → `seo`.

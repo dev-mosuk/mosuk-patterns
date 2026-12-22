@@ -65,6 +65,7 @@ export const nextJsTopics: TopicSpec[] = [
     globs: 'src/app/**/*.{ts,tsx}',
     ruleInvariants: [
       'page.tsx / page.client.tsx — default export',
+      'page.tsx: title, description; canonical и Open Graph — тема seo',
       'Конечный: design/content/providers рядом с page.tsx',
       'Есть дети URL → экран родителя в (content)/',
       'contexts/ и providers/ — соседние иерархии; без .partials в новом коде',
@@ -95,6 +96,7 @@ export const nextJsTopics: TopicSpec[] = [
       'PascalCase папки фич; без .partials внутри design',
       'Адаптив toolbar — @container content/mobile|desktop, не page content/mobile',
       'Эталон users + news',
+      'Смысловая картинка — alt; icon-only контрол — имя (accessibility)',
     ],
   },
   {
@@ -109,6 +111,7 @@ export const nextJsTopics: TopicSpec[] = [
       'shared/app/design — не kit (mosuk-ui)',
       'components/{Name}.tsx, не component.tsx как норма',
       'Props on*, is*, camelCase',
+      'Смысловая картинка — alt; icon-only контрол — имя (accessibility)',
     ],
   },
   {
@@ -154,14 +157,47 @@ export const nextJsTopics: TopicSpec[] = [
     id: 'styling',
     title: 'Стили экрана',
     description:
-      'Порядок classNames; слот kit через className; шкала Tailwind раньше h-[10rem].',
+      'Дизайн-классы Tailwind по умолчанию; порядок classNames; слот kit через className; шкала раньше h-[10rem].',
     skillPath: 'skills/styles/SKILL.md',
     rulePath: 'rules/styles.mdc',
     globs: 'src/**/*.{tsx,css}',
+    alwaysApply: true,
     ruleInvariants: [
-      'classNames (не cn/cva); design classes по умолчанию',
+      'Дизайн-классы Tailwind + classNames (не cn/cva); CSS module только по явному запросу',
+      'Не сырой CSS и не новая палитра в className; тема и сосед',
       'Слот kit — его className, не [&_.mosuk-…] на родителе',
       'Шкала Tailwind (h-40) раньше произвольного h-[10rem]',
+    ],
+  },
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    description:
+      'alt, имя кнопки/ссылки/диалога, label, контраст, семантика. Kit — docs mosuk-ui.',
+    skillPath: 'skills/accessibility/SKILL.md',
+    rulePath: 'rules/accessibility.mdc',
+    globs: 'src/**/*.tsx',
+    alwaysApply: true,
+    ruleInvariants: [
+      'Смысловая картинка — alt; пустой alt только у декоративной',
+      'Icon-only кнопка/ссылка/диалог — видимый текст или aria-label',
+      'Не перекрывать видимый текст чужим aria-label',
+      'Палитру не выдумывать; kit Accessibility — MCP mosuk-ui',
+    ],
+  },
+  {
+    id: 'seo',
+    title: 'SEO',
+    description:
+      'metadata, canonical, JSON-LD, robots/sitemap. GEO = тот же SEO, без llms.txt.',
+    skillPath: 'skills/seo/SKILL.md',
+    rulePath: 'rules/seo.mdc',
+    globs: 'src/app/**/*.{ts,tsx}',
+    ruleInvariants: [
+      'page.tsx: title, description, canonical, Open Graph по соседу',
+      'JSON-LD только для сущности на странице; поля = видимый текст',
+      'GEO: индексируемый HTML и обычный SEO; llms.txt не требовать',
+      'LCP-картинка: размеры/sizes, не lazy на первом экране',
     ],
   },
   {
@@ -173,7 +209,8 @@ export const nextJsTopics: TopicSpec[] = [
     rulePath: 'rules/ui.mdc',
     globs: 'src/**/*.tsx',
     ruleInvariants: [
-      'Соседний экран проекта главнее общего совета',
+      'Соседний экран проекта главнее общего совета по вёрстке',
+      'a11y и SEO не отменяются соседской вёрсткой',
       'Пустая строка между JSX-соседями одного уровня',
       'JSX: дети не на колонке родителя и не в одной строке с длинным открывающим тегом',
     ],
