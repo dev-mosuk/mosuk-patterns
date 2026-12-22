@@ -56,6 +56,7 @@ export const MenuConstants: MenuConstantSection[] = [
       },
       { label: 'SEO', href: '/next.js/seo', icon: Search },
       { label: 'UI', href: '/next.js/ui', icon: LayoutTemplate },
+      { label: 'Screen', href: '/next.js/screen', icon: LayoutTemplate },
     ],
   },
   {

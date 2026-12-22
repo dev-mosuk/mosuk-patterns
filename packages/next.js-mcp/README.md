@@ -9,7 +9,7 @@ npx -y @mosuk/next.js-mcp@latest
 HTTP: https://patterns.mosuk.ru/mcp/next.js  
 Docs: https://patterns.mosuk.ru/next.js
 
-Tools: `list_topics`, `get_topic`, `sync_cursor`.
+Tools: `list_topics`, `get_topic`, `sync_cursor`, `describe_catalog`, `find_solutions`, `get_solution`, `check_code`.
 
 ## Quick `.cursor` install
 

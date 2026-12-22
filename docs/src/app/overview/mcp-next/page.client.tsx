@@ -23,8 +23,11 @@ export default function PageMcpNextClient() {
 
         <Typography type='h4'>Инструменты</Typography>
         <Typography type='p2'>
-          `list_topics`, `get_topic`, `sync_cursor`. Перед нетривиальной задачей
-          — `get_topic(workflow)`.
+          `list_topics`, `get_topic`, `sync_cursor`, `describe_catalog`,
+          `find_solutions`, `get_solution`, `check_code`. Перед нетривиальной
+          задачей — `get_topic(workflow)`. Новый экран — `get_topic(screen)`.
+          Каталог не читать папкой: не больше 3 карточек через
+          `find_solutions` и `get_solution`.
         </Typography>
       </PageArticle>
     </Content>

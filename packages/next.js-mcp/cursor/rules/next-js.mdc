@@ -12,4 +12,6 @@ alwaysApply: true
 - `page.tsx`: `title` и `description`. Полный состав metadata — `get_topic(seo)`.
 - LCP-картинка первого экрана: `width`/`height` или `sizes`, без `lazy`. Ниже сгиба — `lazy`. Место под медиа не схлопывать (CLS).
 - JSX: `get_topic(styling)` и `get_topic(accessibility)`. `page.tsx`, metadata, JSON-LD: `get_topic(seo)`.
+- Новый экран: сосед того же типа; хороший сосед — стоп; иначе не больше 3 карточек; типа нет — визуальный язык проекта и пробел.
+- Новый экран: паспорт перед кодом. Перед отчётом — определение готово из `get_topic(screen)`.
 - mosuk-ui импорты/props — отдельный kit MCP.

@@ -115,6 +115,12 @@ export declare function nextJsContentDir(): string;
 export declare const nextJsInstructions: string;
 export declare function readNextJsTopic(id: string): string | null;
 export declare function nextJsCursorFiles(): CursorFile[];
+export declare function nextJsReferencesDir(): string;
+export declare function describeCatalog(type?: string): { id: string; family: string; problem: string }[];
+export declare function findSolutions(query: string, type?: string, context?: string): { id: string; problem: string; when: string }[];
+export declare function getSolution(id: string): { record: unknown; markdown: string } | { error: string };
+export declare function checkCode(source: string): { severity: 'error' | 'warn'; rule: string; message: string }[];
+export declare const references: unknown[];
 export declare function createNextJsMcpServer(): McpServer;
 `,
   );
@@ -122,6 +128,12 @@ export declare function createNextJsMcpServer(): McpServer;
 
 export function copyContent(): void {
   cpSync(join(root, 'src/content'), join(dist, 'content'), { recursive: true });
+}
+
+export function copyReferences(): void {
+  cpSync(join(root, 'src/references'), join(dist, 'references'), {
+    recursive: true,
+  });
 }
 
 export function copyCursor(): void {
@@ -143,6 +155,7 @@ export async function assemble(): Promise<void> {
   chmodSync(binPath, 0o755);
 
   copyContent();
+  copyReferences();
   copyCursor();
   writePackageFiles();
 }

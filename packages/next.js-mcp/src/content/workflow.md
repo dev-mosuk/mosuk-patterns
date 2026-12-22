@@ -25,8 +25,10 @@ Companion to the Karpathy guidelines above. **Recommended** when non-trivial or 
 - `index.ts` barrels in `shared/api/{domain}/`.
 - Mass sed across `src/`.
 - Migrate route to `(content)/` or off `.partials` without ask.
-- Invent Playwright / browser MCP.
+- Invent Playwright / browser MCP for ordinary fixes. Assemble or rebuild of a screen includes review shots at 1440 and 375.
 - New palette, fonts, or cards not on a neighbor screen.
+- Read `references/` or `index.ts` as a folder. Catalog cards only via `find_solutions` / `get_solution`, max 3 per screen.
+- Open the library when the same-type neighbor is good.
 - `[&_.mosuk-…]` when the kit slot has `className`.
 - Skip `alt`, icon-only `aria-label`, or page `title`/`description` to match a neighbor gap.
 - `llms.txt` or extra "AI markup" unless the user asked.

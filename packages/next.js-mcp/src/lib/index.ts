@@ -25,3 +25,11 @@ export { mcpError, mcpText } from './result.js';
 export { runStdioMcp } from './stdio.js';
 export { registerMcpTool } from './tool.js';
 export { registerTopicTools } from './topics.js';
+export { registerCatalogTools, resetSolutionReads } from './catalog-tools.js';
+export {
+  describeCatalog,
+  findSolutions,
+  getSolution,
+  nextJsReferencesDir,
+} from './references.js';
+export { checkCode } from './check-code.js';

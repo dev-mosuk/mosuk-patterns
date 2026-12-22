@@ -14,6 +14,11 @@ describe('@mosuk/next.js-mcp dist', () => {
     assert.ok(index.includes('createNextJsMcpServer'));
   });
 
+  it('ships references catalog', () => {
+    assert.ok(existsSync(join(dist, 'references/index.ts')));
+    assert.ok(existsSync(join(dist, 'references/storefront.screen.cart.md')));
+  });
+
   it('ships cursor quick-install files', () => {
     assert.ok(
       existsSync(join(dist, 'cursor/skills/next-js/SKILL.md')),
@@ -29,8 +34,10 @@ describe('@mosuk/next.js-mcp dist', () => {
     assert.ok(mod.readNextJsTopic('styling')?.includes('дизайн-классы Tailwind'));
     assert.ok(mod.readNextJsTopic('accessibility')?.includes('aria-label'));
     assert.ok(mod.readNextJsTopic('seo')?.includes('llms.txt'));
+    assert.ok(mod.readNextJsTopic('screen')?.includes('Паспорт'));
     assert.ok(Array.isArray(mod.nextJsTopics));
-    assert.ok(mod.nextJsTopics.length >= 12);
+    assert.ok(mod.nextJsTopics.length >= 13);
+    assert.ok(mod.nextJsTopics.some((topic) => topic.id === 'screen'));
     assert.ok(
       mod.nextJsTopics.some(
         (topic) => topic.id === 'styling' && topic.alwaysApply === true,

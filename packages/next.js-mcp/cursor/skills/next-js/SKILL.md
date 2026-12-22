@@ -40,4 +40,5 @@ cp node_modules/@mosuk/next.js-mcp/cursor/rules/next-js.mdc .cursor/rules/next-j
 - `page.tsx`: `title` и `description`. Canonical, Open Graph, JSON-LD — `get_topic(seo)`.
 - LCP-картинка первого экрана: размеры или `sizes`, без `lazy`. Ниже сгиба — `lazy`. Место под медиа не схлопывать.
 - JSX-соседи одного уровня — пустая строка между ними.
+- Новый экран: сосед того же типа; хороший сосед — стоп; иначе `find_solutions` и не больше 3 `get_solution`; типа нет — визуальный язык проекта и пробел. Паспорт перед кодом. Определение готово перед отчётом. Процесс — `get_topic(screen)`.
 - Kit props — отдельный mosuk-ui MCP.

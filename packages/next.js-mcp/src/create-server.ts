@@ -1,6 +1,7 @@
 import {
   filesFromTopics,
   McpContentReadUtility,
+  registerCatalogTools,
   registerCursorSyncTool,
   registerTopicTools,
   type CursorFile,
@@ -32,6 +33,7 @@ export function createNextJsMcpServer(): McpServer {
   );
 
   registerTopicTools(server, nextJsTopics, nextJsContentDir());
+  registerCatalogTools(server);
   registerCursorSyncTool(server, {
     files: () => nextJsCursorFiles(),
   });
